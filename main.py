@@ -1,4 +1,4 @@
-from common import print_table
+from common.print_table import print_table
 from loadData import DATA_PATH, load_data
 
 
