@@ -37,13 +37,16 @@ def encode_data(
     rows: list[dict[str, str]],
     columns: list[str] | None = None,
     maps: dict[str, dict[str, int]] | None = None,
-) -> tuple[list[dict[str, str]], dict[str, dict[str, int]]]:
+    *,
+    return_maps: bool = False,
+) -> list[dict[str, str]] | tuple[list[dict[str, str]], dict[str, dict[str, int]]]:
     """Automatically encode all non-numeric columns without hardcoding names.
 
-    Returns (encoded_rows, label_maps).
+    Returns encoded_rows by default, or (encoded_rows, label_maps) when
+    `return_maps=True`.
     """
     if not rows:
-        return [], {}
+        return ([], {}) if return_maps else []
 
     target_cols = columns if columns is not None else find_categorical_columns(rows)
     label_maps = (
@@ -60,4 +63,4 @@ def encode_data(
             cleaned = str(row[col]).strip()
             row[col] = str(col_map[cleaned]) if cleaned in col_map else ""
 
-    return encoded_rows, label_maps
+    return (encoded_rows, label_maps) if return_maps else encoded_rows
