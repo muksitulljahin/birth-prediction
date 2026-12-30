@@ -1,6 +1,6 @@
 from common.print_table import print_table
-from encode import encode_data
-from loadData import DATA_PATH, load_data
+from Data_Preprocessing.encode import  encode_data
+from Data_Preprocessing.loadData import DATA_PATH, load_data
 
 
 def main() -> None:
