@@ -35,22 +35,24 @@ def build_label_map(rows: list[dict[str, str]], column: str) -> dict[str, int]:
 
 def encode_data(
     rows: list[dict[str, str]],
-    columns: list[str] | None = None,
+    ignore_columns: list[str] | set[str] | None = None,
     maps: dict[str, dict[str, int]] | None = None,
     *,
     return_maps: bool = False,
 ) -> list[dict[str, str]] | tuple[list[dict[str, str]], dict[str, dict[str, int]]]:
-    """Automatically encode all non-numeric columns without hardcoding names.
+    """Automatically encode all non-numeric columns.
 
+    Pass `ignore_columns` to skip specific columns and leave them untouched.
     Returns encoded_rows by default, or (encoded_rows, label_maps) when
     `return_maps=True`.
     """
     if not rows:
         return ([], {}) if return_maps else []
 
-    target_cols = columns if columns is not None else find_categorical_columns(rows)
+    ignored = set(ignore_columns or [])
+    target_cols = [col for col in find_categorical_columns(rows) if col not in ignored]
     label_maps = (
-        maps
+        {col: col_map for col, col_map in maps.items() if col not in ignored}
         if maps is not None
         else {col: build_label_map(rows, col) for col in target_cols}
     )
