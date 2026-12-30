@@ -6,7 +6,8 @@ def main() -> None:
     # Load the dataset
     data = load_data(DATA_PATH)
     print(f"Loaded {len(data)} rows and {len(data[0]) if data else 0} columns from {DATA_PATH.name}\n")
-    print_table(data)
+    print_table(data, start_rows=5, start_cols=15, max_col_width=20)
+
 
 
 if __name__ == "__main__":
